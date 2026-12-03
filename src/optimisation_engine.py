@@ -98,12 +98,8 @@ def optimise_schedule_objective2(
     lambda_ramp: float,
 ) -> dict:
     """Maximise hydrogen production while penalising absolute power ramping."""
-    hydrogen_kg_per_kw_step = (
-        efficiency * step_hours / hydrogen_lhv_kwh_per_kg
-    )
-    power_coefficients = np.full(
-        len(renewable_forecast), -hydrogen_kg_per_kw_step
-    )
+    hydrogen_kg_per_kw_step = efficiency * step_hours / hydrogen_lhv_kwh_per_kg
+    power_coefficients = np.full(len(renewable_forecast), -hydrogen_kg_per_kw_step)
     return _solve_linear_schedule(
         renewable_forecast,
         p_max,
@@ -129,10 +125,7 @@ def optimise_schedule_objective3(
     if np.any(prices < 0) or not np.all(np.isfinite(prices)):
         raise ValueError("prices must be finite and non-negative")
     hydrogen_value_per_kw_step = (
-        hydrogen_value_gbp_per_kg
-        * efficiency
-        * step_hours
-        / hydrogen_lhv_kwh_per_kg
+        hydrogen_value_gbp_per_kg * efficiency * step_hours / hydrogen_lhv_kwh_per_kg
     )
     power_coefficients = prices * step_hours - hydrogen_value_per_kw_step
     return _solve_linear_schedule(
