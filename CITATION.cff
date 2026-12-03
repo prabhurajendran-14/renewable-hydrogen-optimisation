@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this case study, please cite it as below."
+title: "Renewable-Powered Hydrogen Electrolyser Optimisation"
+authors:
+  - family-names: Rajendran
+    given-names: Prabhu
+license: MIT
+repository-code: "https://github.com/prabhurajendran-14/renewable-hydrogen-optimisation"
+version: 1.1.0
+date-released: 2026-12-03

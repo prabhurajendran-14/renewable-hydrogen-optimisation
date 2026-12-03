@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def hydrogen_production_kg(
     power_kw: np.ndarray,
     efficiency: float,

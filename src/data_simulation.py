@@ -1,7 +1,10 @@
 import numpy as np
 import pandas as pd
 
-def simulate_solar_like_power(start: str, periods: int, freq: str, peak_kw: float, noise_std: float, seed: int) -> pd.DataFrame:
+
+def simulate_solar_like_power(
+    start: str, periods: int, freq: str, peak_kw: float, noise_std: float, seed: int
+) -> pd.DataFrame:
     """
     Create a solar-like renewable power profile with noise.
     Returns DataFrame with columns: ['timestamp', 'renewable_kw']
