@@ -1,5 +1,13 @@
 # Renewable-Powered Hydrogen Electrolyser Optimisation
 
+[![CI](https://github.com/prabhurajendran-14/renewable-hydrogen-optimisation/actions/workflows/ci.yml/badge.svg)](https://github.com/prabhurajendran-14/renewable-hydrogen-optimisation/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-3776AB?logo=python&logoColor=white)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+![Solver](https://img.shields.io/badge/solver-HiGHS-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Open%20in-Codespaces-181717?logo=github)](https://codespaces.new/prabhurajendran-14/renewable-hydrogen-optimisation)
+
 A reproducible Python case study that schedules an electrolyser against variable renewable availability and time-varying electricity prices. It compares simple control baselines with two linear-programming strategies: one balances hydrogen yield against power ramping, and the other balances electricity cost, hydrogen value, and ramping.
 
 > This is a synthetic portfolio model, not a plant-design or investment model. The numerical results demonstrate the optimisation workflow under the assumptions below; they are not claims about a real facility.
@@ -12,6 +20,20 @@ A reproducible Python case study that schedules an electrolyser against variable
 - using SciPy's HiGHS linear-programming solver;
 - running sensitivity analysis and exporting reproducible evidence; and
 - testing unit conversion, determinism, and operational constraints.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[Seeded renewable profile] --> B[Noisy forecast]
+    A --> C[Time-varying prices]
+    B --> D[Baselines<br/>naive · ramp-limited]
+    B --> E[LP: smoothness-aware<br/>λ sensitivity sweep]
+    B --> F[LP: cost-aware]
+    C --> F
+    D & E & F --> G[Evaluation<br/>H₂ · energy · ramp · £/kg]
+    G --> H[(CSV · JSON · PNG<br/>in results/)]
+```
 
 ## Model formulation
 
@@ -52,37 +74,45 @@ Under this synthetic scenario, the selected smoothness solution reduces total ab
 
 ## Run the analysis
 
-Python 3.10 or later is recommended.
+Requires Python 3.10 or later. The quickest route is [uv](https://docs.astral.sh/uv/), which installs the locked dependencies and runs in one step:
 
 ```bash
-python -m venv .venv
+uv run main.py                                # results go to results/
+uv run main.py --output-dir path/to/results   # or somewhere else
 ```
 
-Activate the environment, then install and run:
+Prefer plain pip? That still works:
 
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-To save results somewhere else:
+Or click **Open in Codespaces** above for a ready-made cloud environment.
+
+### Development
 
 ```bash
-python main.py --output-dir path/to/results
+uv sync --group dev        # pytest, ruff, pre-commit
+uv run pytest              # unit tests + end-to-end run
+uv run ruff check .        # lint
+uv run ruff format .       # format
+uv run pre-commit install  # run the checks on every commit
 ```
 
-Run the automated checks with:
-
-```bash
-python -m unittest discover -s tests -v
-```
+GitHub Actions runs linting, the test suite on Python 3.10–3.13, and a full end-to-end analysis on every push and pull request.
 
 ## Repository structure
 
 ```text
 .
 |-- main.py                       # end-to-end analysis entry point
-|-- requirements.txt
+|-- pyproject.toml                # metadata, dependencies, ruff + pytest config
+|-- uv.lock                       # locked dependency versions
+|-- requirements.txt              # pip-compatible dependency list
+|-- .github/workflows/ci.yml      # lint + test matrix + end-to-end run
+|-- .devcontainer/                # GitHub Codespaces / VS Code dev container
 |-- src/
 |   |-- baseline.py               # naive and ramp-limited controls
 |   |-- config.py                 # model assumptions
@@ -93,7 +123,9 @@ python -m unittest discover -s tests -v
 |   |-- optimisation_engine.py    # HiGHS linear programmes
 |   |-- plotting.py
 |   `-- pricing.py                # synthetic time-varying prices
-|-- tests/test_model.py
+|-- tests/
+|   |-- test_model.py             # units, determinism, constraints
+|   `-- test_pipeline.py          # full end-to-end run
 `-- results/                      # generated CSV, JSON, and PNG outputs
 ```
 

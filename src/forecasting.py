@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+
 def noisy_renewable_forecast(
     df: pd.DataFrame,
     noise_std: float,

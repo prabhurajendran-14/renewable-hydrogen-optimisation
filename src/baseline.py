@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def naive_controller(renewable_forecast: np.ndarray, p_max: float) -> np.ndarray:
     """
     Baseline 1 (naive): use as much renewable as possible, clipped to [0, p_max].
