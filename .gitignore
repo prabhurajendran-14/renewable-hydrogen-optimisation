@@ -11,3 +11,8 @@ work_*/
 
 # VS Code settings
 .vscode/
+
+# uv / tooling
+.ruff_cache/
+.pytest_cache/
+ci-results/

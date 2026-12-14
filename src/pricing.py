@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+
 def generate_price_signal(
     timestamps: pd.Series,
     base: float = 0.18,

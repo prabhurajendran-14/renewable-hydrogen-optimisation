@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Config:
     """Model assumptions for the synthetic 24-hour case study."""
